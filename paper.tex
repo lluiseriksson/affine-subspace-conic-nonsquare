@@ -1,0 +1,524 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Omega(q) Conic Doubling in Fq3, Symmetric Ternary Affine-Line Closure Rigidity, Non-Square Hyperplane-Cliff Amplification, and Exact Determination lambda*(q, d, 1) = c(q, d, 0) Across 20 New Prime Powers Down to q = 37},
+  pdfauthor={Lluis Eriksson},
+  pdfsubject={Combinatorics (math.CO)}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\codim}{\mathrm{codim}}
+
+\title{\textbf{$\Omega(q)$ Conic Doubling in $\F_q^3$, Symmetric Ternary Affine-Line Closure Rigidity, Non-Square Hyperplane-Cliff Amplification, and Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Across $20$ New Prime Powers Down to $q = 37$}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We advance the affine subspace statistics program over finite fields $\F_q^n$ on four interconnected fronts, resolving Open Problem~2 of~\cite{ErikssonClosure2026} in $\F_q^3$ and slashing the remaining open prime powers for exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ across all $d \ge 2$ from $48$ down to~$28$:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Unconditional $\Omega(q)$ conic doubling in $\F_q^3$ and sharp $\frac{1}{q}$ conic density cap in all dimensions:} For every prime power $q \ge 3$ and every $\F_q^\times$-invariant cone $\Gamma \subseteq \F_q^3$ ($0 \in \Gamma$) with $\Gamma + \Gamma \neq \mathrm{Stab}(\Gamma + \Gamma)$, we prove $\mathrm{Stab}(\Gamma + \Gamma) = \{0\}$ automatically, $3 \le k := |(\Gamma \setminus \{0\})/\F_q^\times| \le q + 1$, and—combining a self-contained $4$-line linear-algebra proof of de Bruijn--Erd\H{o}s~\cite{deBruijnErdos1948,Majumdar1953} with exact Bonferroni-2—the unconditional linear-in-$q$ doubling lower bound
+  \[
+    |\Gamma + \Gamma| \ge \frac{q + 2}{2}\,|\Gamma| - \frac{q}{2} > \frac{q + 1}{2}\,|\Gamma|,
+  \]
+  closing the $\Theta(q)$ gap of~\cite{ErikssonClosure2026} in $\F_q^3$ to a constant factor $< 2$ against the punctured-line extremizer $q - 1 + \frac{2}{q} - \frac{1}{q^2}$. In arbitrary dimension $\F_q^n$, every cone with $\Gamma + \Gamma \neq V := \mathrm{span}_{\F_q}(\Gamma)$ obeys the sharp cap $|\Gamma| \le \frac{1}{q}|V|$, attained with exact equality in every dimension $\dim V = r + 1 \ge 3$ by the punctured-hyperplane cone $\Gamma_r = (H_0 \setminus L_0) \cup \F_q e$ with $\mathrm{Stab}(\Gamma_r + \Gamma_r) = \{0\}$, $|\Gamma_r| = q^r$, and $|\Gamma_r + \Gamma_r| = q^{r+1} - (q - 1)^2$.
+  \item \emph{Symmetric ternary affine-line closure rigidity up to $\eta_0 < \frac{\sqrt{2} - 1}{4}$ and exact complement-defect spectral identity:} At $q = 3$, an involution-bijection $\Phi(x, y) := (-x - y,\ -x + y + z)$ establishes the symmetric spectral gap $p(z)(1 - p(z)) \le 2\eta_0$ without the $-2\eta_0 p(z)$ penalty of~\cite{ErikssonClosure2026}, unifying all prime powers $q \ge 3$ under the single closure threshold $\eta_0 < \frac{\sqrt{2} - 1}{4} \approx 0.10355$, and lifting $q = 3, d \ge 2$ stability to $\eta_0 = \frac{11}{160}$ for every finite $n \ge d$ ($31.6\times$ above~\cite{ErikssonSharp2026}) and $\eta_0 = \frac{9}{100}$ as $n \to \infty$ ($41.4\times$ above~\cite{ErikssonSharp2026}). Across all $q \ge 3$, an exact pairwise-independence identity $\alpha^2[\epsilon_s - p_s(z)(1 - p_s(z))] = T_3 + c_z(1 - 3\bar{\delta} + c_z)$ yields the sharp factor-$1$ spectral gap $p_s(z)(1 - p_s(z)) \le \epsilon_s \le \eta_0$ for every dense subset $|A|/|W| \ge \frac{2}{3}$.
+  \item \emph{Amplified tail cutoff, unconditional global Subcase~2b monotonicity, and $20$ new exact prime powers down to $q = 37$:} We introduce the $3$-line amplified tail cutoff $U_{\mathrm{cut}} := \lfloor B_2(q)/A_q \rfloor$, $B_{\mathrm{cut}}(q) := \mathrm{drop}_{\mathrm{jp}}(q, q + U_{\mathrm{cut}})$, together with a $4$-line proof that the piecewise Cauchy--Schwarz bound $F(u)$ is strictly increasing on all of $(0, \infty)$ (eliminating the $u > 3 q$ Chebyshev fallback completely). Exploiting the $2\times$--$3\times$ non-square hyperplane-cliff amplification of $d_{\min}(q)$ at $\eta_0 = \frac{1035}{10000}$, we prove exact $\lambda^*_q(d, 1) = c_q(d, 0)$ (with global $L^1$ stability) across every finite $d \ge 2$ for $20$ new prime powers below $157$:
+  \[
+    q \in \{37, 53, 67, 71, 73, 83, 89, 101, 103, 107, 109, 113, 125, 127, 128, 131, 137, 139, 149, 151\},
+  \]
+  settling every prime power $q \ge 125$ ($> 2{,}560\times$ below~\cite{ErikssonExact2026}), every prime $p \ge 101$, and every power of~$2$ with $q \ge 128$, leaving only $28$ open prime powers in all of mathematics.
+  \item \emph{Sharpened single-digit $O(1)$ universal $\Theta(q^{-2})$ breaking:} Purely analytically (zero cubic certificates), we prove $\sup_{d \ge 2} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{5 q^2}$ for all $q \ge 17$ (joining a single polymorphic proof for all real $q \ge 25$ with $q \in \{17, 19, 23\}$), $\sup_{d \ge 2} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{8 q^2}$ and $\sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{6 q^2}$ for all $q \ge 11$, and $\sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{12 q^2}$ for all $q \ge 7$ (and $q = 3$).
+\end{enumerate}
+All core algebraic, polymorphic square-root, and exact rational certificates are formalized in zero-dependency constructive Lean~4.31.0 ($26/26$ audited theorems, $0$~\texttt{sorry}, $0$~\texttt{Classical.choice}) and audited by dual AST-verified zero-float Python verifiers (\url{https://github.com/lluiseriksson/affine-subspace-conic-nonsquare}).
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For a prime power $q \ge 2$, integers $1 \le d \le n$, and a subset $A \subseteq \F_q^n$, write $\Aff_q(n, d)$ for the collection of all $d$-dimensional affine subspaces ($d$-flats) of $\F_q^n$, and let
+\[
+  \lambda^*_q(n, d, s, A) := \Prob_{F \in \Aff_q(n, d)}\bigl[|F \cap A| = s\bigr],
+  \qquad
+  \lambda^*_q(d, s) := \limsup_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, s, A)
+\]
+denote the affine subspace statistics problem introduced for $q = 2$ in~\cite{AAG2024,Xu2026,CXZ2026,ErikssonOdd2026,ErikssonEven2026} and extended to general finite fields $\F_q^n$ in~\cite{ErikssonFq2026,ErikssonCoprime2026,ErikssonExact2026,ErikssonSharp2026,ErikssonClosure2026}. For $s = 1$, taking $A$ to be a single codimension-$d$ affine subspace yields the benchmark
+\[
+  p_1(n, d) := \prod_{j=0}^{d-1} \frac{1 - q^{-(d-j)}}{1 - q^{-(n-j)}}
+  \;\xrightarrow{n \to \infty}\;
+  c_q(d, 0) := \prod_{i=1}^{d} \left(1 - q^{-i}\right) = 1 - \frac{1}{q} - \frac{1}{q^2} + O(q^{-3}).
+\]
+The progression of exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ across all $d \ge 2$ descended from $q \ge 320{,}000$ in~\cite{ErikssonExact2026}, to $q \ge 4{,}900$ ($d \ge 3$) and $q \ge 7{,}396$ ($d = 2$) in~\cite{ErikssonSharp2026}, and to $q \ge 157$ in~\cite{ErikssonClosure2026} via elementary affine-line closure rigidity. That work left three crisp open frontiers:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Conic doubling gap (Open Problem~2 of~\cite{ErikssonClosure2026}):} Kneser's theorem~\cite{Kneser1953} gave $|\Gamma + \Gamma|/|\Gamma| \ge 2 - \frac{1}{3 q - 2}$ for $\F_q^\times$-invariant cones with $\Gamma + \Gamma \neq \mathrm{Stab}(\Gamma + \Gamma)$, leaving a $\Theta(q)$ gap below the punctured-line extremizer $q - 1 + \frac{2}{q} - \frac{1}{q^2}$ in $\F_q^3$.
+  \item \emph{Asymmetric $q = 3$ spectral gap:} While $q \ge 4$ enjoyed the symmetric spectral gap $p(z)(1 - p(z)) \le 2\eta_0$ up to $\eta_0 < \frac{\sqrt{2} - 1}{4} \approx 0.10355$, the $q = 3$ case had only $q - 2 = 1$ nontrivial scalar and suffered a $-2\eta_0 p(z)$ penalty capping closure at $\eta_0 < \frac{1}{15}$.
+  \item \emph{The $48$ remaining prime powers $3 \le q \le 151$ and universal $O(1)$ breaking constants:} Using only the uniform Baer baseline $\Delta_{\mathrm{Baer}}(q) = \frac{q - 1}{q(q + 1)(\sqrt{q} + 1)}$ and standard tail cutoff $B_2(q) = \mathrm{drop}_{\mathrm{jp}}(q, 2 q)$ left all $48$ prime powers $\le 151$ open and yielded $C = 9$ for $q \ge 11, d \ge 2$ and $C = 15$ for $q \ge 7, d \ge 3$.
+\end{enumerate}
+
+The present paper resolves all three frontiers substantially via four main theorems. Recall that for nonempty $A \subseteq \F_q^n$ ($\alpha := |A|/q^n$), $\mu_{\mathrm{line}}(A)$ denotes the fraction of affine lines in $\F_q^n$ completely contained in~$A$, and for $z \in \F_q^n$ and $s \in \F_q \setminus \{0, 1\}$,
+\begin{equation}
+\label{eq:pz-def}
+  p_s(z) := \frac{1}{|A|}\sum_{x \in A} 1_A\bigl((1 - s) x + s z\bigr),
+  \qquad
+  p(z) := \frac{1}{q - 2}\sum_{s \in \F_q \setminus \{0, 1\}} p_s(z).
+\end{equation}
+
+\begin{theorem}[$\Omega(q)$ Conic Doubling in $\F_q^3$ and Sharp $\frac{1}{q}$ Density Cap in All Dimensions]
+\label{thm:conic-omega}
+Let $q \ge 3$ be a prime power.
+\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Unconditional $\Omega(q)$ doubling in $\F_q^3$:} Let $\Gamma \subseteq \F_q^3$ be an $\F_q^\times$-invariant cone with $0 \in \Gamma$ and $\Gamma + \Gamma \neq \mathrm{Stab}(\Gamma + \Gamma)$. Then automatically $\mathrm{Stab}(\Gamma + \Gamma) = \{0\}$, the projective set $P := (\Gamma \setminus \{0\})/\F_q^\times \subset \PG(2, q)$ satisfies $3 \le k := |P| \le q + 1$, and
+  \begin{equation}
+  \label{eq:omega-q-f3}
+    |\Gamma + \Gamma|
+    \ge \frac{q + 2}{2}\,|\Gamma| - \frac{q}{2}
+    > \frac{q + 1}{2}\,|\Gamma|,
+    \qquad
+    \frac{|\Gamma + \Gamma|}{|\Gamma|}
+    \ge \frac{q + 2}{2} - \frac{q}{2(3 q - 2)}.
+  \end{equation}
+  This closes the $\Theta(q)$ gap of~\cite[Open Problem~2]{ErikssonClosure2026} in $\F_q^3$ to a constant factor strictly less than~$2$ against the punctured-line upper bound $q - 1 + \frac{2}{q} - \frac{1}{q^2}$.
+  \item \emph{Sharp $\frac{1}{q}$ density cap, all-dimension extremizers, and collinearity-cap bound in $\F_q^n$:} For every $n \ge 1$ and every $\F_q^\times$-invariant cone $\Gamma \subseteq \F_q^n$ ($0 \in \Gamma$) with $\Gamma + \Gamma \neq V := \mathrm{span}_{\F_q}(\Gamma)$,
+  \begin{equation}
+  \label{eq:density-cap}
+    |\Gamma| \le \frac{1}{q}\,|V|.
+  \end{equation}
+  Equality in~\eqref{eq:density-cap} is attained in every dimension $\dim V = r + 1 \ge 3$ ($r \ge 2$) by the punctured-hyperplane cone $\Gamma_r := (H_0 \setminus L_0) \cup \F_q e \subset \F_q^{r+1}$ ($H_0$ a hyperplane, $L_0 \subset H_0$ a $1$-dimensional subspace, $e \notin H_0$), which satisfies $\mathrm{Stab}(\Gamma_r + \Gamma_r) = \{0\}$, $|\Gamma_r| = q^r$, and
+  \[
+    |\Gamma_r + \Gamma_r| = q^{r+1} - (q - 1)^2 = q^{r+1} - q^2 + 2 q - 1,
+    \qquad
+    \frac{|\Gamma_r + \Gamma_r|}{|\Gamma_r|} = q - \frac{(q - 1)^2}{q^r} \xrightarrow{r \to \infty} q.
+  \]
+  Moreover, in arbitrary dimension, if $P := ((\Gamma \setminus \{0\}) + H)/H / \F_q^\times \subset \PG(\F_q^n / H)$ ($H := \mathrm{Stab}(\Gamma + \Gamma)$) has $|P| \ge 2$ and maximum collinearity $M := \max_{L} |P \cap L| \ge 2$, then
+  \begin{equation}
+  \label{eq:collinearity-cap}
+    |P^{(2)}| \ge 1 + q\left\lceil \frac{|P| - 1}{M - 1} \right\rceil \ge 1 + \frac{q}{M - 1}(|P| - 1).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Symmetric Ternary Affine-Line Closure Rigidity and Exact Complement-Defect Identity]
+\label{thm:sym-q3}
+Let $q \ge 3$ be a prime power and $n \ge 1$.
+\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Symmetric $q = 3$ spectral gap up to $\eta_0 < \frac{\sqrt{2} - 1}{4}$:} For every nonempty $A \subseteq \F_3^n$ with $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$ and every $z \in \F_3^n$,
+  \begin{equation}
+  \label{eq:gap-q3-sym}
+    p(z)\bigl(1 - p(z)\bigr) \le 2\eta_0.
+  \end{equation}
+  Consequently, for every $0 < \eta_0 < \frac{\sqrt{2} - 1}{4} \approx 0.10355$ with $r_\pm := \frac{1 \pm \sqrt{1 - 8\eta_0}}{2}$, the superlevel set $C^* := \{z \in \F_3^n : p(z) \ge r_+\}$ is a nonempty exact $\F_3$-affine subspace obeying the unified $L^1$ bound
+  \begin{equation}
+  \label{eq:delta1-q3-sym}
+    \Delta_1(A, C^*) := \frac{|A \triangle C^*|}{|C^*|} \le \frac{2 r_-}{2 - r_-}.
+  \end{equation}
+  In particular, for every $d \ge 2$, $\lambda^*_3(n, d, 1, A) \le p_1(n, d)$ holds for every finite $n \ge d$ at $\eta_0 = \frac{11}{160} = 0.06875$ ($\Delta_1 < \frac{1803}{10000}$, a $31.6\times$ lift over~\cite{ErikssonSharp2026}) and asymptotically as $n \to \infty$ at $\eta_0 = \frac{9}{100} = 0.09$ ($\Delta_1 < \frac{27}{100}$, a $41.4\times$ lift over~\cite{ErikssonSharp2026}). Together with~\cite[Theorem~1(a)]{ErikssonClosure2026}, the symmetric spectral gap $p(z)(1 - p(z)) \le 2\eta_0$ and threshold $\frac{\sqrt{2} - 1}{4}$ now hold uniformly across \emph{all} prime powers $q \ge 3$ (and $\eta_0 = \frac{1035}{10000}$ eliminates all wrong codimensions uniformly for all $q \ge 4$).
+  \item \emph{Exact complement-defect spectral identity and sharp factor-$1$ dense regime:} For every prime power $q \ge 3$, every $s \in \F_q \setminus \{0, 1\}$, and every function $f : \F_q^n \to [0, 1]$ with $\alpha := \E[f] > 0$, $\delta := 1 - f$, $\bar{\delta} := \E[\delta] = 1 - \alpha$, $p_s(z) := \alpha^{-1}\E_x[f(x) f((1 - s) x + s z)]$, $\epsilon_s := \alpha^{-2}\E_{x, y}[f(x) f(y)\,\delta((1 - s) x + s y)]$, $c_z := \E_x[\delta(x)\,\delta((1 - s) x + s z)]$, and $T_3 := \E_{x, y}[\delta(x)\,\delta(y)\,\delta((1 - s) x + s y)]$,
+  \begin{equation}
+  \label{eq:comp-defect}
+    \alpha^2\Bigl[\epsilon_s - p_s(z)\bigl(1 - p_s(z)\bigr)\Bigr]
+    = T_3 + c_z\bigl(1 - 3\bar{\delta} + c_z\bigr).
+  \end{equation}
+  Hence every subset $A \subseteq W$ of any affine subspace $W \subseteq \F_q^n$ with relative density $|A|/|W| \ge \frac{2}{3}$ ($\bar{\delta}_W \le \frac{1}{3}$) satisfies the sharp factor-$1$ spectral gap $p_s(z)(1 - p_s(z)) \le \epsilon_s \le \eta_0$ for all $z \in W$ and $s \in \F_q \setminus \{0, 1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Non-Square Hyperplane-Cliff Amplification and $20$ New Exact Prime Powers Down to $q = 37$]
+\label{thm:exact-20}
+For every $d \ge 2$ and every one of the $20$ prime powers
+\begin{equation}
+\label{eq:20-new-qs}
+  q \in \{37, 53, 67, 71, 73, 83, 89, 101, 103, 107, 109, 113, 125, 127, 128, 131, 137, 139, 149, 151\},
+\end{equation}
+exact determination holds with global $L^1$ stability:
+\[
+  \lambda^*_q(d, 1) = c_q(d, 0).
+\]
+Combined with~\cite[Theorem~2]{ErikssonClosure2026} ($q \ge 157$), exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ now holds across every finite $d \ge 2$ for:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item \emph{every prime power $q \ge 125$} ($> 2{,}560\times$ below $320{,}000$ in~\cite{ErikssonExact2026}),
+  \item \emph{every prime $p \ge 101$}, and \emph{every power of~$2$ with $q \ge 128$} ($2\times$ below $256$ in~\cite{ErikssonClosure2026}),
+\end{itemize}
+reducing the set of remaining open prime powers across all of mathematics from $48$ down to exactly~$28$:
+\[
+  \{3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 41, 43, 47, 49, 59, 61, 64, 79, 81, 97, 121\}.
+\]
+\end{theorem}
+
+\begin{theorem}[Sharpened Single-Digit $O(1)$ Universal $\Theta(q^{-2})$ Breaking]
+\label{thm:univ-sharp}
+Purely analytically (requiring no cubic polynomial-moment certificates):
+\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{All prime powers $q \ge 17$, every $d \ge 2$:}
+  \[
+    \sup_{d \ge 2} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{5 q^2}
+  \]
+  (sharpening~\cite[Theorem~3(b)]{ErikssonClosure2026}'s $\frac{1}{9 q^2}$ by nearly $2\times$, via a single polymorphic proof for all real $q \ge 25$ plus exact $B_{\mathrm{cut}}$ profiles for $q \in \{17, 19, 23\}$).
+  \item \emph{All prime powers $q \ge 11$, every $d \ge 2$ and $d \ge 3$:}
+  \[
+    \sup_{d \ge 2} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{8 q^2}
+    \qquad\text{and}\qquad
+    \sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{6 q^2}
+  \]
+  (with $\frac{1}{6 q^2}$ also holding for all $d \ge 2$ at $q \in \{11, 13\}$).
+  \item \emph{All prime powers $q \ge 7$, every $d \ge 3$ (and $q = 3$, every $d \ge 2$):}
+  \[
+    \sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{12 q^2}
+  \]
+  (sharpening~\cite[Theorem~3(c)]{ErikssonClosure2026}'s $\frac{1}{15 q^2}$ across all $q \ge 7, d \ge 3$).
+\end{enumerate}
+\end{theorem}
+
+Figure~\ref{fig:overview} illustrates the factor-$< 2$ $\Omega(q)$ conic doubling sandwich in $\F_q^3$ (Theorem~\ref{thm:conic-omega}), the $2\times$--$3\times$ non-square hyperplane-cliff amplification powering the $20$ new exact prime powers down to $q = 37$ (Theorem~\ref{thm:exact-20}), and the sharpened single-digit $O(1)$ universal breaking constants (Theorem~\ref{thm:univ-sharp}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_conic_nonsquare.pdf}
+\caption{Summary of the main results. (a)~Unconditional $\Omega(q)$ conic doubling lower bound $\frac{q+2}{2} - \frac{q}{2(3 q - 2)}$ in $\F_q^3$ (Theorem~\ref{thm:conic-omega}) closing the $\Theta(q)$ gap of~\cite{ErikssonClosure2026} to a factor $< 2$ against the punctured-line extremizer $q - 1 + \frac{2}{q} - \frac{1}{q^2}$. (b)~Non-square hyperplane-cliff amplification $d_{\min}(q)/\Delta_{\mathrm{Baer}}(q)$ across $q \in [16, 151]$ showing the $2\times$--$3\times$ integral-ceiling surge on non-square fields immediately above $m^2$, settling $20$ new exact prime powers down to $q = 37$ (Theorem~\ref{thm:exact-20}). (c)~Sharpened effective breaking constant $C(q)$ in $1 - \frac{1}{q} - \frac{1}{C q^2}$ (Theorem~\ref{thm:univ-sharp}): $C = 5$ ($q \ge 17, d \ge 2$), $C = 8$ ($q \ge 11, d \ge 2$), $C = 6$ ($q \ge 11, d \ge 3$), and $C = 12$ ($q \ge 7, d \ge 3$).}
+\label{fig:overview}
+\end{figure}
+
+% ============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:conic-omega}: $\Omega(q)$ Conic Doubling and Sharp $\frac{1}{q}$ Density Cap}{Theorem 1: Omega(q) Conic Doubling and Sharp 1/q Density Cap}}
+\label{sec:conic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conic-omega}]
+\emph{Part~(a) ($\Omega(q)$ conic doubling in $\F_q^3$).} Let $\Gamma \subseteq \F_q^3$ be an $\F_q^\times$-invariant cone with $0 \in \Gamma$ and $\Gamma + \Gamma \neq H := \mathrm{Stab}(\Gamma + \Gamma)$. By~\cite[Theorem~4(a)]{ErikssonClosure2026}, $H$ is an $\F_q$-linear subspace of $\F_q^3$. We first observe that $H = \{0\}$ automatically:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item If $\dim H = 3$, then $H = \F_q^3 \supseteq \Gamma + \Gamma \supseteq H$, contradiction.
+  \item If $\dim H = 2$, the quotient cone $\bar{\Gamma} := (\Gamma + H)/H \subseteq \F_q^3/H \cong \F_q$ is $\F_q^\times$-invariant with $0 \in \bar{\Gamma}$, so $\bar{\Gamma} \in \{\{0\}, \F_q\}$, forcing $\Gamma + \Gamma$ to be a linear subspace and hence equal to~$H$, contradiction.
+  \item If $\dim H = 1$, the quotient cone $\bar{\Gamma} \subseteq \F_q^3/H \cong \F_q^2$ consists of $0$ together with $r \ge 0$ projective points of $\PG(1, q)$. If $r \in \{0, 1\}$, then $\bar{\Gamma}$ is a linear subspace; if $r \ge 2$, any two distinct $1$-dimensional subspaces of $\F_q^2$ sum to all of $\F_q^2$, so $\bar{\Gamma} + \bar{\Gamma} = \F_q^2$. In every case $\Gamma + \Gamma$ is a linear subspace, contradicting $\Gamma + \Gamma \neq H$.
+\end{itemize}
+Thus $H = \{0\}$. Set $P := (\Gamma \setminus \{0\})/\F_q^\times \subset \PG(2, q)$ and $k := |P|$, so $|\Gamma| = 1 + (q - 1)k$ and $|\Gamma + \Gamma| = 1 + (q - 1)|P^{(2)}|$, where $P^{(2)} := ((\Gamma + \Gamma) \setminus \{0\})/\F_q^\times$ equals the union of $P$ and all projective lines $L(p_1, p_2)$ through distinct pairs $p_1, p_2 \in P$ (since $c_1 v_1 + c_2 v_2$ ranges over all nonzero vectors of $\mathrm{span}(v_1, v_2)$ as $c_1, c_2 \in \F_q^\times$ vary).
+
+If $k \le 2$ or if $P$ were contained in a single projective line $L \subset \PG(2, q)$, then $\Gamma + \Gamma$ would be a $0$-, $1$-, or $2$-dimensional linear subspace of $\F_q^3$, contradicting $\Gamma + \Gamma \neq H$. Hence $P$ consists of $k \ge 3$ non-collinear points of $\PG(2, q)$. Moreover, since $\Gamma + \Gamma \neq \F_q^3$, there exists a missing point $m \in \PG(2, q) \setminus P^{(2)}$. Every projective line through~$m$ carries at most one point of~$P$ (two distinct points $p_1, p_2 \in P$ on a line through~$m$ would imply $m \in L(p_1, p_2) \subseteq P^{(2)}$). As the $q + 1$ lines through~$m$ partition $\PG(2, q) \setminus \{m\}$ and $m \notin P$, we obtain
+\[
+  3 \le k \le q + 1.
+\]
+
+Now let $\mathcal{S}$ be the set of all distinct secant lines of~$P$ in $\PG(2, q)$ (lines meeting~$P$ in $\ge 2$ points), and put $s := |\mathcal{S}|$. We recall the $4$-line linear-algebra proof of the de Bruijn--Erd\H{o}s theorem~\cite{deBruijnErdos1948,Majumdar1953} that $s \ge k$: let $M \in \{0, 1\}^{k \times s}$ be the point--secant incidence matrix ($M_{p, L} = 1 \iff p \in L$). Every pair of distinct points $p \neq p' \in P$ determines a unique line $L(p, p') \in \mathcal{S}$, so $(M M^\top)_{p, p'} = 1$ for $p \neq p'$, while the diagonal entry $d_p := (M M^\top)_{p, p}$ counts the secants through~$p$. Because $P$ is non-collinear, every $p \in P$ satisfies $d_p \ge 2$. Therefore $M M^\top = \mathrm{diag}(d_1 - 1, \dots, d_k - 1) + J_k$, where $d_i - 1 \ge 1$ and $J_k$ is the all-ones matrix; for every nonzero $x \in \R^k$,
+\[
+  x^\top (M M^\top) x = \sum_{i=1}^k (d_i - 1) x_i^2 + \Bigl(\sum_{i=1}^k x_i\Bigr)^2 \ge \sum_{i=1}^k x_i^2 > 0,
+\]
+so $M M^\top$ is positive definite and $k = \mathrm{rank}(M M^\top) \le \mathrm{rank}(M) \le s$.
+
+Choose any $k$ distinct secant lines $L_1, \dots, L_k \in \mathcal{S}$. Each $L_i$ has $|L_i| = q + 1$ points and any two distinct lines in $\PG(2, q)$ meet in exactly~$1$ point. Using the pointwise Bonferroni-2 indicator inequality $m - \binom{m}{2} = 1 - \binom{m - 1}{2} \le 1$ for all integers $m \ge 1$ (\texttt{thm1a\_bonferroni2\_\allowbreak indicator}), we obtain
+\[
+  |P^{(2)}|
+  \ge \Bigl|\bigcup_{i=1}^k L_i\Bigr|
+  \ge \sum_{i=1}^k |L_i| - \sum_{1 \le i < j \le k} |L_i \cap L_j|
+  = k(q + 1) - \binom{k}{2}
+  = \frac{k(2 q + 3 - k)}{2}
+  \ge \frac{q + 2}{2}\,k,
+\]
+since $k \le q + 1 \implies 2 q + 3 - k \ge q + 2$. Substituting $|\Gamma| = 1 + (q - 1)k$ and $|\Gamma + \Gamma| = 1 + (q - 1)|P^{(2)}|$ yields
+\[
+  |\Gamma + \Gamma|
+  \ge 1 + (q - 1)\frac{q + 2}{2}\,k
+  = \frac{q + 2}{2}\bigl(1 + (q - 1)k\bigr) - \frac{q}{2}
+  = \frac{q + 2}{2}\,|\Gamma| - \frac{q}{2}
+\]
+(\texttt{thm1a\_bonferroni2\_\allowbreak conic\_doubling}). Since $k \ge 3$ implies $|\Gamma| \ge 3 q - 2$, dividing by $|\Gamma|$ yields both $|\Gamma + \Gamma| > \frac{q + 1}{2}|\Gamma|$ and $\frac{|\Gamma + \Gamma|}{|\Gamma|} \ge \frac{q + 2}{2} - \frac{q}{2(3 q - 2)}$ (\texttt{thm1a\_multiplicative\_\allowbreak ratio\_lb}). Comparing with the punctured-line cone ($|\Gamma| = q^2$, $|\Gamma + \Gamma| = q^3 - (q - 1)^2$) confirms a factor $< 2$ sandwich for every $q \ge 3$ (\texttt{thm1b\_punctured\_\allowbreak hyperplane\_exact}).
+
+\emph{Part~(b) (All-dimension $\frac{1}{q}$ cap, punctured-hyperplane extremizers, and collinearity-cap bound).} Let $\Gamma \subseteq \F_q^n$ be an $\F_q^\times$-invariant cone ($0 \in \Gamma$) with $\Gamma + \Gamma \neq V := \mathrm{span}_{\F_q}(\Gamma)$, and pick any $y \in V \setminus (\Gamma + \Gamma)$. The $q$ translates $\{c y + \Gamma : c \in \F_q\}$ lie inside~$V$ and are pairwise disjoint: if $c_1 y + g_1 = c_2 y + g_2$ with $c_1 \neq c_2$ and $g_1, g_2 \in \Gamma$, then $(c_1 - c_2) y = g_2 + (-1) g_1 \in \Gamma + \Gamma$ (since $-1 \in \F_q^\times$), and multiplying by $(c_1 - c_2)^{-1} \in \F_q^\times$ gives $y \in \Gamma + \Gamma$, contradiction. Thus $q|\Gamma| \le |V|$, proving~\eqref{eq:density-cap}.
+
+For sharpness in every dimension $r + 1 \ge 3$ ($r \ge 2$), let $H_0 \subset \F_q^{r+1}$ be a hyperplane, $L_0 \subset H_0$ a $1$-dimensional subspace, and $e \in \F_q^{r+1} \setminus H_0$, and set $\Gamma_r := (H_0 \setminus L_0) \cup \F_q e$. Clearly $0 \in \Gamma_r$, $\Gamma_r$ is $\F_q^\times$-invariant, $\mathrm{span}(\Gamma_r) = \F_q^{r+1}$, and $|\Gamma_r| = (q^r - q) + q = q^r = \frac{1}{q}|\F_q^{r+1}|$. For every $h \in H_0$, $|H_0 \setminus (L_0 \cup (h - L_0))| \ge q^r - 2 q + 1 \ge 9 - 5 > 0$, so $(H_0 \setminus L_0) + (H_0 \setminus L_0) = H_0$; meanwhile $(H_0 \setminus L_0) + \F_q^\times e = \{h + c e : h \in H_0 \setminus L_0, c \in \F_q^\times\}$ and $\F_q e + \F_q e = \F_q e$. Hence $\F_q^{r+1} \setminus (\Gamma_r + \Gamma_r)$ equals exactly $M_r := \{l + c e : l \in L_0 \setminus \{0\}, c \in \F_q^\times\}$, of size $(q - 1)^2$, giving $|\Gamma_r + \Gamma_r| = q^{r+1} - (q - 1)^2$. Any $v \in \mathrm{Stab}(\Gamma_r + \Gamma_r) = \mathrm{Stab}(M_r)$ must lie in $L_0 \oplus \F_q e$; writing $v = a l_0 + b e$ ($L_0 = \F_q l_0$), $a \neq 0$ fails on $(-a l_0 + e) + v = (1 + b) e \notin M_r$, and $b \neq 0$ fails on $(l_0 - b e) + v = l_0 \notin M_r$, so $\mathrm{Stab}(\Gamma_r + \Gamma_r) = \{0\}$.
+
+Finally, for~\eqref{eq:collinearity-cap}, fix any $p_0 \in P \subset \PG(\F_q^n/H)$ and partition $P \setminus \{p_0\}$ by the projective lines through~$p_0$. Since each such line contains at most $M - 1$ points of $P \setminus \{p_0\}$, there are $L \ge \lceil (|P| - 1)/(M - 1) \rceil$ distinct secant lines through~$p_0$; these lines are pairwise disjoint outside $\{p_0\}$ and each contributes $q$ points of $P^{(2)} \setminus \{p_0\}$, proving $|P^{(2)}| \ge 1 + q L \ge 1 + \frac{q}{M - 1}(|P| - 1)$ (\texttt{thm1b\_collinearity\_\allowbreak cap\_doubling}).
+\end{proof}
+
+% ============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:sym-q3}: Symmetric $q = 3$ Rigidity and Complement-Defect Identity}{Theorem 2: Symmetric q = 3 Rigidity and Complement-Defect Identity}}
+\label{sec:sym-q3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sym-q3}]
+\emph{Part~(a) (Symmetric $q = 3$ spectral gap via involution-bijection).} Let $A \subseteq \F_3^n$ be nonempty with $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$. By the zero-error pair conversion of~\cite[Lemma~1(i)]{ErikssonClosure2026}, letting $\eta := \Prob_{(x, y) \in A^2}[-x - y \notin A]$ (since $2 x + 2 y = -x - y$ is the third affine-line point in~$\F_3$, with $-x - x = x \in A$ on the diagonal), we have $\eta \le \eta_0$.
+
+Fix any $z \in \F_3^n$, and partition $A$ into the complementary sets
+\[
+  G_z := \{y \in A : -y - z \in A\}, \qquad H_z := A \setminus G_z = \{x \in A : -x - z \notin A\},
+\]
+so $|G_z| = p(z)|A|$ and $|H_z| = (1 - p(z))|A|$. The map $\iota : G_z \to G_z$, $\iota(y) := -y - z$, is an involution on $G_z$ (as $-(-y - z) - z = y \in A$). Define $\Phi : \F_3^n \times \F_3^n \to \F_3^n \times \F_3^n$ by
+\[
+  \Phi(x, y) := \bigl(u(x, y),\ v(x, y)\bigr) := \bigl(-x - y,\; -x - \iota(y)\bigr) = \bigl(-x - y,\; -x + y + z\bigr).
+\]
+Direct calculation over $\F_3$ (\texttt{thm2a\_f3\_bijection\_\allowbreak and\_third\_point}) gives the two key identities:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Third-point identity:} $-u - v = -(-x - y) - (-x + y + z) = 2 x - z = -x - z$ (which lies outside~$A$ whenever $x \in H_z$!);
+  \item \emph{Exact bijectivity:} $u + v - z = -2 x = x$ and $u - v + z = -2 y = y$, so $\Phi$ is a bijection on $\F_3^n \times \F_3^n$.
+\end{enumerate}
+Cover $H_z \times G_z$ by the three subsets
+\begin{align*}
+  E_1 &:= \{(x, y) \in H_z \times G_z : u \notin A\}, \qquad
+  E_2 := \{(x, y) \in H_z \times G_z : v \notin A\}, \\
+  E_3 &:= \{(x, y) \in H_z \times G_z : u \in A,\ v \in A\}.
+\end{align*}
+Clearly $H_z \times G_z = E_1 \cup E_2 \cup E_3$. Now:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item Every $(x, y) \in E_1$ is a bad pair in $H_z \times G_z \subseteq A^2$ ($-x - y = u \notin A$), and its transpose $(y, x) \in G_z \times H_z \subseteq A^2$ is also a bad pair; since $H_z \cap G_z = \emptyset$, $E_1$ and $E_1^\top$ are disjoint sets of bad pairs in $A^2$, so $2|E_1| \le \eta |A|^2$.
+  \item Because $(x, y) \mapsto (x, \iota(y))$ is a bijection on $H_z \times G_z$ sending $v(x, y) = u(x, \iota(y))$, we have $|E_2| = |E_1|$.
+  \item For every $(x, y) \in E_3$, $\Phi(x, y) = (u, v) \in A^2$ satisfies $-u - v = -x - z \notin A$, so $\Phi(E_3)$ is a set of bad pairs in $A^2$; by injectivity of $\Phi$, $|E_3| = |\Phi(E_3)| \le \eta |A|^2$.
+\end{itemize}
+Combining all three bounds gives
+\[
+  |H_z|\cdot|G_z| \le |E_1| + |E_2| + |E_3| = 2|E_1| + |E_3| \le \eta |A|^2 + \eta |A|^2 = 2\eta |A|^2,
+\]
+and dividing by $|A|^2$ proves~\eqref{eq:gap-q3-sym}: $p(z)(1 - p(z)) \le 2\eta \le 2\eta_0$.
+
+Now assume $0 < \eta_0 < \frac{\sqrt{2} - 1}{4}$ and set $r_\pm := \frac{1 \pm \sqrt{1 - 8\eta_0}}{2}$ ($r_+ + r_- = 1$, $r_+ r_- = 2\eta_0$). Every $z \in \F_3^n$ obeys $p(z) \le r_-$ or $p(z) \ge r_+$. Since $\E_{z \in A}[p(z)] \ge 1 - \eta_0 > r_-$, the set $C^* := \{z \in \F_3^n : p(z) \ge r_+\}$ is nonempty. Because $s = 2 = -1$ is the unique scalar in $\F_3 \setminus \{0, 1\}$, we have $p(z) \equiv p_2(z)$, so~\cite[Lemma~1(iii)]{ErikssonClosure2026} applies directly to any $z_1, z_2 \in C^*$:
+\[
+  p(-z_1 - z_2) \ge p(z_1) p(z_2) - 2\eta_0 \ge r_+^2 - 2\eta_0 > r_-
+\]
+(\texttt{thm2a\_closure\_\allowbreak equivalence}), forcing $p(-z_1 - z_2) \ge r_+$ and hence $-z_1 - z_2 \in C^*$. Thus $C^*$ is closed under affine lines in $\F_3^n$, i.e.\ an exact $\F_3$-affine subspace! The identical Markov and conservation derivation of~\cite[Theorem~1(a)]{ErikssonClosure2026} yields $|A \setminus C^*| \le \frac{r_-}{2}|A|$, $|C^* \setminus A| \le \frac{r_-}{2}|A|$, $r_+ \le |A|/|C^*| \le \frac{2}{2 - r_-}$, and~\eqref{eq:delta1-q3-sym}: $\Delta_1(A, C^*) \le \frac{2 r_-}{2 - r_-}$.
+
+For $q = 3$ and $d \ge 2$, $p_1(n, d) \ge c_3(d, 0) > c_3(\infty, 0) > \frac{5601}{10000}$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \emph{Every finite $n \ge d \ge 2$:} Using $p_1(n - 1, d - 1) \le 1$, the $s = 1$ stability radius of~\cite[Theorem~1]{ErikssonSharp2026} is at least $\frac{3}{2}(2 p_1(n, d) - 1) > \frac{1803}{10000}$. At $\eta_0 = \frac{11}{160}$, \texttt{thm2a\_q3\_finite\_n\_11\_160} verifies $\Delta_1 \le \frac{2 r_-}{2 - r_-} < \frac{1803}{10000}$ and eliminates wrong codimensions $r \ge d + 1$ ($\frac{2}{3(2 - r_-)} < \frac{5601}{10000}$) and $r \le d - 1$ ($\frac{1}{6} + \frac{3}{2}\frac{r_-}{2 - r_-} < \frac{5601}{10000}$).
+  \item \emph{Asymptotic $n \to \infty$ ($d \ge 2$):} Since $p_1(n - 1, d - 1) \to c_3(d - 1, 0) \le c_3(1, 0) = \frac{2}{3}$, the asymptotic stability radius of~\cite[Theorem~1]{ErikssonSharp2026} is at least $\frac{3}{2}\cdot\frac{2 c_3(d, 0) - 1}{c_3(d - 1, 0)} \ge \frac{9}{4}(2 c_3(\infty, 0) - 1) > \frac{27}{100}$. At $\eta_0 = \frac{9}{100}$, \texttt{thm2a\_q3\_asymp\_9\_100} verifies $\Delta_1 \le \frac{2 r_-}{2 - r_-} < \frac{27}{100}$ and eliminates both $r \ge d + 1$ and $r \le d - 1$ against $\frac{5601}{10000}$.
+\end{itemize}
+Finally, for all $q \ge 4$ at $\eta_0 = \frac{1035}{10000} < \frac{\sqrt{2} - 1}{4}$, \texttt{thm2a\_universal\_1035\_\allowbreak wrong\_codim} verifies closure, $\Delta_1 < \frac{1}{2}$, and uniform wrong-codimension elimination across all real $q \ge 4$.
+
+\emph{Part~(b) (Exact complement-defect spectral identity).} Fix $q \ge 3$, $s \in \F_q \setminus \{0, 1\}$, and $f = 1 - \delta : \F_q^n \to [0, 1]$ with $\alpha = 1 - \bar{\delta} > 0$. Because $s \notin \{0, 1\}$, the linear map $x \mapsto (1 - s) x + s z$ is a bijection on $\F_q^n$, so $\E_x[\delta((1 - s) x + s z)] = \bar{\delta}$ and
+\[
+  \alpha\,p_s(z)
+  = \E_x\bigl[(1 - \delta(x))\bigl(1 - \delta((1 - s) x + s z)\bigr)\bigr]
+  = 1 - 2\bar{\delta} + c_z.
+\]
+Similarly, for uniform independent $(x, y) \in (\F_q^n)^2$, the triple $(x, y, (1 - s) x + s y)$ is pairwise independent with uniform marginals, so $\E[\delta(x)\delta(y)] = \E[\delta(x)\delta((1 - s) x + s y)] = \E[\delta(y)\delta((1 - s) x + s y)] = \bar{\delta}^2$, giving
+\[
+  \alpha^2 \epsilon_s
+  = \E_{x, y}\bigl[(1 - \delta(x))(1 - \delta(y))\,\delta((1 - s) x + s y)\bigr]
+  = \bar{\delta} - 2\bar{\delta}^2 + T_3.
+\]
+Subtracting $(\alpha p_s(z))(\alpha - \alpha p_s(z)) = (1 - 2\bar{\delta} + c_z)(\bar{\delta} - c_z)$ cancels every $\bar{\delta}$ and $\bar{\delta}^2$ term identically:
+\[
+  \alpha^2\bigl[\epsilon_s - p_s(z)(1 - p_s(z))\bigr]
+  = (\bar{\delta} - 2\bar{\delta}^2 + T_3) - (1 - 2\bar{\delta} + c_z)(\bar{\delta} - c_z)
+  = T_3 + c_z(1 - 3\bar{\delta} + c_z)
+\]
+(\texttt{thm2b\_complement\_\allowbreak defect\_identity}). Applying this identity on any affine subspace $W \subseteq \F_q^n$ with $f = 1_A$ and $|A|/|W| \ge \frac{2}{3}$ ($\bar{\delta}_W \le \frac{1}{3}$), nonnegativity of $T_3, c_z \ge 0$ and $1 - 3\bar{\delta}_W \ge 0$ immediately yields $p_s(z)(1 - p_s(z)) \le \epsilon_s \le \eta_0$ for all $z \in W$.
+\end{proof}
+
+% ============================================================================
+\section{Amplified Tail Cutoff, Global Monotonicity, and Proofs of \texorpdfstring{Theorems~\ref{thm:exact-20} and~\ref{thm:univ-sharp}}{Theorems 3 and 4}}
+\label{sec:exact-univ}
+
+For a prime power $q \ge 7$, recall from~\cite[Theorem~1]{ErikssonExact2026} the exact monotone all-$d \ge 2$ non-line hyperplane drop lower bound $\mathrm{drop}_q(k) := \mathrm{nonline\_drop}_{d \ge 2}(q, k)$ for integer intersection sizes $k = |H \cap A| \ge 0$ in a $(d + 1)$-flat~$H$, where for $k > q$ (writing $u := k - q \ge 1$) we have the Johnson--projective lower bound
+\[
+  \mathrm{drop}_q(q + u) \ge \mathrm{drop}_{\mathrm{jp}}(q, q + u) := \frac{q - 1}{q} - \frac{(q - 1)(q + u)}{(q - 1)(q + u) + u^2}
+  = \frac{(q - 1)\bigl(u^2 - (q + u)\bigr)}{q\bigl((q - 1)(q + u) + u^2\bigr)}.
+\]
+Define the three finite-window quantities
+\[
+  d_{\min}(q) := \min_{0 \le k \le 2 q} \mathrm{drop}_q(k), \quad
+  A_q := \min_{1 \le u \le q} \frac{\mathrm{drop}_q(q + u)}{u}, \quad
+  B_2(q) := \mathrm{drop}_q(2 q) = \frac{(q - 1)(q - 2)}{q(3 q - 2)}.
+\]
+Prior work~\cite{ErikssonExact2026,ErikssonSharp2026,ErikssonClosure2026} capped the linear lower bound $A_q u$ at $B_2(q)$ and required a separate $u > 3 q$ Chebyshev fallback. The following elementary lemma simultaneously amplifies the tail cap by $2\times$--$3\times$ and proves unconditional global monotonicity of the Subcase~2b lower bound on all of $(0, \infty)$:
+
+\begin{lemma}[Amplified Tail Cutoff $B_{\mathrm{cut}}(q)$ and Unconditional Global Monotonicity of $F(u)$]
+\label{lem:bcut-monotone}
+Let $q \ge 7$ be a prime power. Set
+\[
+  U_{\mathrm{cut}}(q) := \left\lfloor \frac{B_2(q)}{A_q} \right\rfloor \ge q,
+  \qquad
+  B_{\mathrm{cut}}(q) := \mathrm{drop}_{\mathrm{jp}}\bigl(q,\; q + U_{\mathrm{cut}}(q)\bigr) \ge B_2(q).
+\]
+Then:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{All-$u$ amplified lower bound:} For every integer $u \ge 1$, $\mathrm{drop}_q(q + u) \ge \min\bigl(A_q u,\; B_{\mathrm{cut}}(q)\bigr)$.
+  \item \emph{Unconditional global monotonicity of $F(u)$ on $(0, \infty)$:} For any reals $A, B, q > 0$, define the piecewise Cauchy--Schwarz lower bound of~\cite[Lemma~3]{ErikssonSharp2026} by
+  \[
+    F_{A, B}(u) :=
+    \begin{cases}
+      A u - \dfrac{A^2(u^2 + q + u)}{4 B} & \text{if } A(u^2 + q + u) \le 2 B u,\\[6pt]
+      \dfrac{B u^2}{u^2 + q + u} & \text{if } A(u^2 + q + u) > 2 B u.
+    \end{cases}
+  \]
+  Then $F_{A, B}(u)$ is continuous and \emph{strictly increasing on all of $(0, \infty)$}. Consequently, for every $t > 0$ and every $A \subseteq \F_q^n$ with $\lambda = q^{d+1}\alpha = q + u > q + t$, the expected non-line hyperplane drop over $H \in \Aff_q(n, d + 1)$ is at least $F_{A_q, B_{\mathrm{cut}}(q)}(t) - O_d(q^{-n})$ with no $u > 3 q$ cutoff required.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The function $u \mapsto \mathrm{drop}_{\mathrm{jp}}(q, q + u)$ is strictly increasing for all $u \ge 1$, because for $1 \le u_1 < u_2$ the cleared difference of reciprocals equals $(u_2 - u_1)(u_1 u_2 + q(u_1 + u_2)) > 0$ (\texttt{lem5\_drop\_jp\_\allowbreak monotone}). Now check three exhaustive ranges for $u \ge 1$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item For $1 \le u \le q$: $\mathrm{drop}_q(q + u) \ge A_q u$ by definition of $A_q$.
+  \item For $q \le u \le U_{\mathrm{cut}}$: $\mathrm{drop}_q(q + u) \ge \mathrm{drop}_{\mathrm{jp}}(q, q + u) \ge \mathrm{drop}_{\mathrm{jp}}(q, 2 q) = B_2(q) \ge A_q U_{\mathrm{cut}} \ge A_q u$.
+  \item For $u > U_{\mathrm{cut}}$: $\mathrm{drop}_q(q + u) \ge \mathrm{drop}_{\mathrm{jp}}(q, q + u) \ge \mathrm{drop}_{\mathrm{jp}}(q, q + U_{\mathrm{cut}}) = B_{\mathrm{cut}}(q)$.
+\end{itemize}
+In all three ranges, $\mathrm{drop}_q(q + u) \ge \min(A_q u, B_{\mathrm{cut}}(q))$.
+
+(ii) Whenever $A(u^2 + q + u) = 2 B u$, the two branches agree identically: $A u - \frac{A^2(2 B u / A)}{4 B} = \frac{A u}{2} = \frac{B u^2}{u^2 + q + u}$, so $F_{A, B}$ is continuous on $(0, \infty)$. On the tail branch $f_2(u) := \frac{B u^2}{u^2 + q + u}$, for any $0 < u_1 < u_2$ the cleared difference equals $B(u_2 - u_1)(u_1 u_2 + q(u_1 + u_2)) > 0$, so $f_2$ is strictly increasing on $(0, \infty)$. On the interior branch $f_1(u) := A u - \frac{A^2(u^2 + q + u)}{4 B}$ where $A(u^2 + q + u) \le 2 B u$, the derivative obeys the exact identity
+\[
+  u\bigl(4 B - A(2 u + 1)\bigr) = 2\bigl(2 B u - A(u^2 + q + u)\bigr) + A(u + 2 q) > 0
+\]
+(\texttt{lem5\_F\_global\_\allowbreak monotonicity}), forcing $f_1'(u) = \frac{A}{4 B}(4 B - A(2 u + 1)) > 0$ at every point of the interior branch! Hence $F_{A, B}$ is strictly increasing on all of $(0, \infty)$, and applying~\cite[Lemma~3]{ErikssonSharp2026} to $X := (|H \cap A| - q)_+$ with $\min(A_q X, B_{\mathrm{cut}}(q))$ yields expected drop $\ge F_{A_q, B_{\mathrm{cut}}(q)}(u) > F_{A_q, B_{\mathrm{cut}}(q)}(t)$ for every $u > t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact-20}]
+Fix any of the $20$ prime powers $q$ in~\eqref{eq:20-new-qs}, any $d \ge 2$, and set $\eta_0 := \frac{1035}{10000} < \frac{\sqrt{2} - 1}{4}$. Let $A \subseteq \F_q^n$ ($n$ large) have density $\alpha$ and $\lambda := q^{d+1}\alpha$.
+
+\emph{Case~1 ($\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$).} By Theorem~\ref{thm:sym-q3}(a) and~\cite[Theorem~1(a)]{ErikssonClosure2026} (\texttt{thm2a\_universal\_1035\_\allowbreak wrong\_codim}), $\lambda^*_q(n, d, 1, A) \le p_1(n, d) \to c_q(d, 0)$ with global $L^1$ stability.
+
+\emph{Case~2 ($\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$).} Averaging over $H \in \Aff_q(n, d + 1)$, each single-line flat has good $d$-flat density $1 - \frac{1}{q} + \mathrm{exc}_d(q)$ where $\mathrm{exc}_d(q) := \frac{q - 1}{q(q^{d+1} - 1)}$. Since $(1 - \frac{1}{q}) - c_q(2, 0) = \frac{q - 1}{q^3}$ exactly at $d = 2$, and $(1 - \frac{1}{q}) - c_q(d, 0) < \frac{1}{q^2}$ with $\mathrm{exc}_d(q) \le \mathrm{exc}_3(q) = \frac{q - 1}{q(q^4 - 1)}$ for all $d \ge 3$ (\texttt{thm3\_d2\_excess\_\allowbreak cancellation}), it suffices to verify for our chosen split $t = t(q) > 0$ that:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \emph{Subcase~2a ($\lambda \le q + t$):} Letting $P_d(t) := (1 - \eta_0)\frac{(q + t)^2}{q(q - 1) + (1 - q^{-d})(q + t)}$ be the projective Paley--Zygmund upper bound on $p_{\mathrm{line}}(A)$~\cite{PaleyZygmund1932,ErikssonExact2026}, we have $(1 - P_2(t))\,d_{\min}(q) - P_2(t)\,\mathrm{exc}_2(q) > \frac{q - 1}{q^3}$ (for $d = 2$) and $(1 - P_3(t))\,d_{\min}(q) - P_3(t)\,\mathrm{exc}_3(q) > \frac{1}{q^2}$ (for all $d \ge 3$, since $P_d(t) \le P_3(t)$ and $\mathrm{exc}_d(q) \le \mathrm{exc}_3(q)$).
+  \item \emph{Subcase~2b ($\lambda > q + t$):} By Lemma~\ref{lem:bcut-monotone}, $A_q(t^2 + q + t) \le 2 B_{\mathrm{cut}}(q)\,t$, $F_{A_q, B_{\mathrm{cut}}(q)}(t) - \mathrm{exc}_2(q) > \frac{q - 1}{q^3}$, and $F_{A_q, B_{\mathrm{cut}}(q)}(t) - \mathrm{exc}_3(q) > \frac{1}{q^2}$.
+\end{itemize}
+Table~\ref{tab:20-exact} records the exact parameters and verified safety margins for all $20$ prime powers—powered by the $2\times$--$3\times$ non-square hyperplane-cliff jump of $d_{\min}(q)$ over $\Delta_{\mathrm{Baer}}(q)$ whenever $q$ sits just above a square $m^2$ (as the integral ceiling $r_{\mathrm{on}} = 1 + \lceil (k - m)/(m - 1) \rceil$ in~\cite[Theorem~1]{ErikssonExact2026} forces a discrete jump above the Baer value $m + 1$; e.g.\ $d_{\min}(37) > 3.0\,\Delta_{\mathrm{Baer}}(37)$ and $d_{\min}(101) > 3.0\,\Delta_{\mathrm{Baer}}(101)$, verified conservatively at $> 2.7\times$ and $> 2.8\times$ via $\lfloor\sqrt{q}\rfloor + 1$ in \texttt{thm3\_q37\_\allowbreak and\_q101\_\allowbreak cliff\_\allowbreak amplification}). All $20$ certificates and the exact $48 = 20 + 28$ prime-power partition of $[3, 151]$ are verified in Lean~4 (\texttt{thm3\_exact\_20\_\allowbreak prime\_powers\_\allowbreak verified}, \texttt{thm3\_remaining\_28\_\allowbreak open\_\allowbreak partition}) and \texttt{verify\_zero\_\allowbreak float.py}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact rational $B_{\mathrm{cut}}(q)$ certificates settling all $20$ new prime powers $q \le 151$ across every $d \ge 2$ at $\eta_0 = \frac{1035}{10000}$ (Theorem~\ref{thm:exact-20}). All inequalities hold strictly in exact integer arithmetic (\texttt{thm3\_exact\_20\_\allowbreak prime\_powers\_verified}).}
+\label{tab:20-exact}
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\toprule
+$q$ & $d_{\min}/\Delta_{\mathrm{Baer}}$ & $U_{\mathrm{cut}}$ & $t$ & $\min$ ratio & &
+$q$ & $d_{\min}/\Delta_{\mathrm{Baer}}$ & $U_{\mathrm{cut}}$ & $t$ & $\min$ ratio \\
+\midrule
+$37$  & $3.04\times$ & $227$  & $3/5$   & $1.096\times$ & & $109$ & $2.19\times$ & $2269$ & $21/20$ & $1.767\times$ \\
+$53$  & $2.57\times$ & $508$  & $3/4$   & $1.239\times$ & & $113$ & $1.78\times$ & $2942$ & $21/20$ & $1.476\times$ \\
+$67$  & $2.77\times$ & $735$  & $17/20$ & $1.585\times$ & & $125$ & $2.75\times$ & $2389$ & $23/20$ & $2.419\times$ \\
+$71$  & $2.23\times$ & $993$  & $17/20$ & $1.343\times$ & & $127$ & $2.56\times$ & $2633$ & $23/20$ & $2.274\times$ \\
+$73$  & $1.98\times$ & $1169$ & $17/20$ & $1.215\times$ & & $128$ & $2.46\times$ & $2768$ & $23/20$ & $2.200\times$ \\
+$83$  & $2.93\times$ & $1045$ & $19/20$ & $1.948\times$ & & $131$ & $2.17\times$ & $3240$ & $23/20$ & $1.978\times$ \\
+$89$  & $2.21\times$ & $1534$ & $19/20$ & $1.555\times$ & & $137$ & $1.62\times$ & $4645$ & $23/20$ & $1.519\times$ \\
+$101$ & $3.05\times$ & $1457$ & $21/20$ & $2.322\times$ & & $139$ & $1.44\times$ & $5337$ & $23/20$ & $1.362\times$ \\
+$103$ & $2.83\times$ & $1616$ & $21/20$ & $2.187\times$ & & $149$ & $2.69\times$ & $3408$ & $5/4$   & $2.646\times$ \\
+$107$ & $2.40\times$ & $2015$ & $21/20$ & $1.909\times$ & & $151$ & $2.51\times$ & $3722$ & $5/4$   & $2.495\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:univ-sharp}]
+For Case~1 ($\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$), Theorem~\ref{thm:sym-q3}(a) and~\cite[Theorem~1(a)]{ErikssonClosure2026} give $\lambda^*_q(d, 1, A) \le c_q(d, 0) \le 1 - \frac{1}{q} - \frac{q - 1}{q^3} < 1 - \frac{1}{q} - \frac{1}{5 q^2}$ for all $q \ge 4$ and $d \ge 2$ (as $\frac{q - 1}{q} \ge \frac{3}{4} > \frac{1}{5}$). For Case~2:
+\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{All real $q = s^2 \ge 25$ ($s \ge 5$) and $q \in \{17, 19, 23\}$:} For $s \ge 5$, set $t(s) := \frac{s}{12}$, $\eta_0 := \frac{1}{10}$, $\Delta_{\mathrm{Baer}}(q) = \frac{q - 1}{q(q + 1)(s + 1)}$, $A(q) = \frac{\Delta_{\mathrm{Baer}}(q)}{s + 1}$, and $B_2(q) = \frac{(q - 1)(q - 2)}{q(3 q - 2)}$. Clearing denominators in the three target margins $(1 - P_2(t(s)))\Delta_{\mathrm{Baer}}(q) - (\frac{1}{5 q^2} + \mathrm{exc}_2(q))$, $2 B_2(q) t(s) - A(q)(t(s)^2 + q + t(s))$, and $F_{A(q), B_2(q)}(t(s)) - (\frac{1}{5 q^2} + \mathrm{exc}_2(q))$ yields univariate polynomials in $u := s - 5 \ge 0$ (degrees $17, 8, 17$) with \emph{every coefficient strictly positive}, proved polymorphically over any \texttt{Ordered\allowbreak CommRing} (in particular~$\R$) by \texttt{thm4a\_\allowbreak analytic\_\allowbreak one\_fifth\_\allowbreak subcase2a\_\allowbreak all\_real\_\allowbreak q\_ge\_25}, \texttt{thm4a\_\allowbreak analytic\_\allowbreak one\_fifth\_\allowbreak interior\_\allowbreak all\_real\_\allowbreak q\_ge\_25}, and \texttt{thm4a\_\allowbreak analytic\_\allowbreak one\_fifth\_\allowbreak subcase2b\_\allowbreak all\_real\_\allowbreak q\_ge\_25}. For $q \in \{17, 19, 23\}$, Lemma~\ref{lem:bcut-monotone} at $\eta_0 = \frac{1035}{10000}$ and $t \in \{\frac{2}{5}, \frac{2}{5}, \frac{9}{20}\}$ clears $\frac{1}{5 q^2} + \mathrm{exc}_2(q)$ by factors $1.61\times$--$2.45\times$ (\texttt{thm4abc\_\allowbreak small\_q\_\allowbreak bcut\_\allowbreak profiles\_\allowbreak verified}).
+  \item \emph{All $q \ge 11$ ($d \ge 2$ and $d \ge 3$):} Combining~(a) ($C = 5$ for $q \ge 17$) with Lemma~\ref{lem:bcut-monotone} at $\eta_0 = \frac{1035}{10000}$ for $q = 11$ ($t = \frac{3}{10}$, $C = 6$ for $d \ge 2$), $q = 13$ ($t = \frac{7}{20}$, $C = 6$ for $d \ge 2$), and $q = 16$ ($t = \frac{7}{20}$, $C = 8$ for $d \ge 2$ and $C = 6$ for $d \ge 3$; \texttt{thm4abc\_small\_q\_bcut\_\allowbreak profiles\_verified}) yields $C = 8$ for all $q \ge 11, d \ge 2$ and $C = 6$ for all $q \ge 11, d \ge 3$.
+  \item \emph{All $q \ge 7$ ($d \ge 3$) and $q = 3$ ($d \ge 2$):} Combining~(b) ($C = 6$ for $q \ge 11, d \ge 3$) with Lemma~\ref{lem:bcut-monotone} at $\eta_0 = \frac{1035}{10000}, t = \frac{1}{4}$ for $q \in \{7, 8, 9\}$ ($d \ge 3$, $C = 12$; margins $1.08\times$--$1.36\times$; \texttt{thm4abc\_small\_q\_bcut\_\allowbreak profiles\_verified}), plus the published all-$d \ge 2$ certificate $\frac{809}{1250}$ at $q = 3$ from~\cite[Theorem~5(a)]{ErikssonCoprime2026} (\texttt{thm4c\_prior\_q3\_and\_\allowbreak all\_small\_certs}), proves $\sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{12 q^2}$ for $q = 3$ and all $q \ge 7$.\qedhere
+\end{enumerate}
+\end{proof}
+
+% ============================================================================
+\section{Formal Verification, Computational Audits, and Open Problems}
+\label{sec:verify}
+
+\subsection{Lean~4.31.0 and Dual Zero-Float Verification Scope}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \emph{Constructive Lean~4.31.0 (\texttt{Lean4/\allowbreak FiniteField\allowbreak AffineStatsConic/\allowbreak MainTheorems.lean}):} $26$ audited theorems (\texttt{AuditAxioms.lean}: zero \texttt{sorry}, zero warnings, zero Mathlib dependencies, zero \texttt{Classical.choice}; $17$ theorems depend only on core \texttt{propext} and \texttt{Quot.sound}, $1$ depends only on \texttt{propext}, and $8$ purely decidable/algebraic theorems use zero axioms) formalize the Bonferroni-2 indicator and $\Omega(q)$ conic doubling bounds, the punctured-hyperplane factor-$< 2$ sandwich, the collinearity-cap bound, the $\F_3$ involution-bijection identities, the unified $\eta_0 < \frac{\sqrt{2} - 1}{4}$ closure equivalence, $q = 3$ finite-$n$ ($\frac{11}{160}$) and asymptotic ($\frac{9}{100}$) parameters, uniform $q \ge 4$ wrong-codimension elimination at $\frac{1035}{10000}$, the exact complement-defect spectral identity and factor-$1$ dense bound, strict monotonicity of $\mathrm{drop}_{\mathrm{jp}}$ and unconditional global monotonicity of $F_{A, B}(u)$ on $(0, \infty)$, all $20$ newly exact prime-power certificates, the $48 = 20 + 28$ prime-power partition, the polymorphic $s \ge 5$ ($q \ge 25$) $\frac{1}{5 q^2}$ analytic proof over any \texttt{OrderedCommRing} (including~$\R$), and all $10$ small-$q$ $B_{\mathrm{cut}}$ profiles. Linear-algebra rank ($s \ge k$), finite-geometry incidence, and probability/Markov steps are proved in prose in Sections~\ref{sec:conic}--\ref{sec:exact-univ}; the exact non-line triples $(d_{\min}(q), A_q, B_2(q))$ consumed by Lean's decidable tables, together with $c_3(\infty, 0) > \frac{5601}{10000}$ and the published $q \in \{3, 4, 5, 7, 8, 9\}$ certificates~\cite{ErikssonCoprime2026,ErikssonExact2026}, are independently recomputed from first principles in \texttt{verify\_zero\_\allowbreak float.py}.
+  \item \emph{Dual AST-audited zero-float Python verifiers:} \texttt{verify\_zero\_\allowbreak float.py} ($6/6$ checks PASS) and \texttt{verify\_\allowbreak independent.py} ($4/4$ checks PASS) use strictly Python standard-library exact integer and \texttt{Fraction} arithmetic, self-auditing their ASTs for zero floating-point literals or calls. Beyond recomputing every bound in Theorems~\ref{thm:conic-omega}--\ref{thm:univ-sharp}, \texttt{verify\_\allowbreak independent.py} directly verifies bijectivity of $\Phi$ on $(\F_3^2)^2$, exhaustively checks the exact complement-defect identity~\eqref{eq:comp-defect} on all $511$ nonempty subsets of $\F_3^2$ and the factor-$1$ dense spectral gap on all $6{,}884$ subsets of $\F_4^2$ with $|A| \ge 11$, directly constructs and verifies $\mathrm{Stab}(\Gamma_r + \Gamma_r) = \{0\}$ for $\Gamma_r$ in $\F_3^3, \F_3^4, \F_4^3$ as well as punctured-line/conic/arc cones in $\PG(2, 5)$, and audits exact finite-$d$ products $c_q(d, 0)$ for $d \in \{2, 3, 4, 5, 10\}$ across all $20$ newly exact prime powers.
+\end{itemize}
+
+\subsection{Open Problems}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \emph{Closing the final $28$ prime powers ($q \le 121$):} Theorem~\ref{thm:exact-20} slashes the open prime powers from $48$ to $28$. Remarkably, $q = 97$ already attains $99.18\%$ of the required exactness drop under Lemma~\ref{lem:bcut-monotone} (within $0.82\%$ of exactness!), while the largest remaining prime power is the Baer square $q = 121 = 11^2$. Closing the final $28$ fields—especially $q = 97$ and the Baer squares $\{16, 25, 49, 64, 81, 121\}$—calls either for pushing affine-line closure rigidity past $\frac{\sqrt{2} - 1}{4}$ toward the $\frac{1}{2}$ phase transition, or for exploiting higher-moment hyperplane variance alongside $B_{\mathrm{cut}}(q)$.
+  \item \emph{All-dimension $\Omega(q)$ conic doubling for $n \ge 4$:} Theorem~\ref{thm:conic-omega}(a) establishes $|\Gamma + \Gamma|/|\Gamma| \ge \frac{q + 2}{2} - \frac{q}{2(3 q - 2)}$ in $\F_q^3$ and Theorem~\ref{thm:conic-omega}(b) exhibits punctured-hyperplane extremizers attaining ratio $q - \frac{(q - 1)^2}{q^r} \to q$ in every dimension $r + 1 \ge 3$. Does $|\Gamma + \Gamma|/|\Gamma| = \Omega(q)$ hold unconditionally for every $\F_q^\times$-invariant cone $\Gamma \subseteq \F_q^n$ ($n \ge 4$) with $\mathrm{Stab}(\Gamma + \Gamma) = \{0\}$?
+  \item \emph{Factor-$1$ spectral gap below density $\frac{2}{3}$:} Theorem~\ref{thm:sym-q3}(b) proves $p_s(z)(1 - p_s(z)) \le \epsilon_s$ for all dense sets $|A|/|W| \ge \frac{2}{3}$, and exhaustive checks over all $512$ subsets of $\F_3^2$ and $65{,}536$ subsets of $\F_4^2$ suggest a sharp global constant $< 2$. Determining the exact supremum of $p(z)(1 - p(z))/\eta_0$ over all subsets of $\F_q^n$ would directly lift the universal affine-line closure threshold above $\frac{\sqrt{2} - 1}{4}$.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{AAG2024}
+N.~Alon, M.~Axenovich, and J.~Goldwasser,
+\emph{Hypercube statistics},
+arXiv:2410.20498 (2024).
+
+\bibitem{deBruijnErdos1948}
+N.~G.~de Bruijn and P.~Erd\H{o}s,
+\emph{On a combinatorial problem},
+Indag.\ Math.\ \textbf{10} (1948), 421--423.
+
+\bibitem{CXZ2026}
+T.-W.~Chao, Z.~Xu, and D.~Zakharov,
+\emph{Asymptotically sharp bounds for affine subspace statistics in $\F_2^n$},
+arXiv:2607.25920 (2026).
+
+\bibitem{ErikssonOdd2026}
+L.~Eriksson,
+\emph{Breaking the $1/2$ parity barrier for odd-weight affine subspace statistics in $\F_2^n$},
+AIRR.SCIENCE, \texttt{ARR-2026-\allowbreak 0EY32WXTVW8NN8NZ} (2026).
+
+\bibitem{ErikssonEven2026}
+L.~Eriksson,
+\emph{Quadratic-order sharp bounds for even-weight affine subspace statistics in $\F_2^n$ via a multi-scale Bonferroni--Fourier hierarchy},
+AIRR.SCIENCE, \texttt{ARR-2026-\allowbreak 6EXR6BCV149TARQD} (2026).
+
+\bibitem{ErikssonFq2026}
+L.~Eriksson,
+\emph{Affine subspace statistics over general finite fields $\F_q^n$: Dual Bose--Burton obstructions, quadratic-order $q$-adic bounds, exact ternary line statistics, and refutation of the Poisson $1/e$ law},
+AIRR.SCIENCE, \texttt{ARR-2026-\allowbreak 65ZC55MT378338BH} (2026).
+
+\bibitem{ErikssonCoprime2026}
+L.~Eriksson,
+\emph{Breaking the $1 - 1/q$ coprime barrier for affine subspace statistics over finite fields $\F_q^n$: Cylinder rigidity, dual projective-pair obstructions, and universal polynomial-moment bounds},
+AIRR.SCIENCE, \texttt{ARR-2026-\allowbreak 681SBF3WQX9MTSW6} (2026).
+
+\bibitem{ErikssonExact2026}
+L.~Eriksson,
+\emph{Exact affine subspace statistics $\lambda^*_q(d, 1) = c_q(d, 0)$ over large finite fields $\F_q^n$, local subspace stability, and optimal $\Theta(q^{-2})$ breaking of the $1 - 1/q$ coprime barrier},
+AIRR.SCIENCE, \texttt{ARR-2026-\allowbreak 12NAJK3WHW9HJVBS} (2026).
+
+\bibitem{ErikssonSharp2026}
+L.~Eriksson,
+\emph{Uniform all-dimension $\Theta(q^{-2})$ breaking of the $1 - 1/q$ coprime barrier, exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ down to $q \ge 4{,}900$, and quantitative $L^1$ stability of parallel $s$-coset unions in $\F_q^n$},
+AIRR.SCIENCE, \texttt{ARR-2026-\allowbreak 77AHEGFZCG81ZB5M} (2026).
+
+\bibitem{ErikssonClosure2026}
+L.~Eriksson,
+\emph{Elementary affine-line closure rigidity in $\F_q^n$, exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ down to $q \ge 157$, $O(1)$-constant universal $\Theta(q^{-2})$ breaking, and conic Freiman--Kneser structure},
+AIRR.SCIENCE, \texttt{ARR-2026-\allowbreak 6XG0C8JXNX9C18EY} (2026).
+
+\bibitem{Kneser1953}
+M.~Kneser,
+\emph{Absch\"atzung der asymptotischen Dichte von Summenmengen},
+Math.\ Z.\ \textbf{58} (1953), 459--484.
+
+\bibitem{Majumdar1953}
+K.~N.~Majumdar,
+\emph{On some theorems in combinatorics relating to incomplete block designs},
+Ann.\ Math.\ Statist.\ \textbf{24} (1953), 377--389.
+
+\bibitem{PaleyZygmund1932}
+R.~E.~A.~C.~Paley and A.~Zygmund,
+\emph{A note on analytic functions in the unit circle},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{28} (1932), 266--272.
+
+\bibitem{Xu2026}
+Z.~Xu,
+\emph{Affine subspace statistics in the hypercube},
+arXiv:2604.04198 (2026).
+\end{thebibliography}
+
+\end{document}

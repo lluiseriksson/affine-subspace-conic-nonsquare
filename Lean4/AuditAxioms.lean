@@ -1,0 +1,34 @@
+import FiniteFieldAffineStatsConic.MainTheorems
+
+open FiniteFieldAffineStatsConic
+
+#print axioms BExpr.norm_eval
+#print axioms bexpr_nonneg_of_norm
+#print axioms OrderedCommRing.norm_evalR
+#print axioms OrderedCommRing.bexpr_nonneg_of_normR
+
+#print axioms thm1a_bonferroni2_indicator
+#print axioms thm1a_bonferroni2_conic_doubling
+#print axioms thm1a_multiplicative_ratio_lb
+#print axioms thm1b_punctured_hyperplane_exact
+#print axioms thm1b_collinearity_cap_doubling
+
+#print axioms thm2a_f3_bijection_and_third_point
+#print axioms thm2a_closure_equivalence
+#print axioms thm2a_q3_finite_n_11_160
+#print axioms thm2a_q3_asymp_9_100
+#print axioms thm2a_universal_1035_wrong_codim
+#print axioms thm2b_complement_defect_identity
+
+#print axioms lem5_drop_jp_monotone
+#print axioms lem5_F_global_monotonicity
+#print axioms thm3_d2_excess_cancellation
+#print axioms thm3_exact_20_prime_powers_verified
+#print axioms thm3_remaining_28_open_partition
+#print axioms thm3_q37_and_q101_cliff_amplification
+
+#print axioms thm4a_analytic_one_fifth_subcase2a_all_real_q_ge_25
+#print axioms thm4a_analytic_one_fifth_interior_all_real_q_ge_25
+#print axioms thm4a_analytic_one_fifth_subcase2b_all_real_q_ge_25
+#print axioms thm4abc_small_q_bcut_profiles_verified
+#print axioms thm4c_prior_q3_and_all_small_certs
