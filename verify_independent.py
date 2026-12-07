@@ -4,9 +4,10 @@ Independent AST-audited pure-stdlib zero-float adversarial & combinatorial verif
 for ARR-2026-27NJFP2FZX8MTAGP.
 
 Independently checks:
-  1. Direct F_3^3 verification of the involution-bijection Phi(x,y) = (-x-y, -x+y+z)
+  1. Direct F_3^2 verification of the involution-bijection Phi(x,y) = (-x-y, -x+y+z)
      and exact inverse, plus exhaustive verification of the factor-1 complement-defect
-     identity over ALL 512 subsets of F_3^2 and ALL 65,536 subsets of F_4^2.
+     identity over ALL 511 nonempty subsets of F_3^2 and ALL 6,884 proper dense subsets
+     (11 <= |A| <= 15) of F_4^2.
   2. Direct combinatorial audit of conic doubling in PG(2, 3), PG(2, 5), and punctured-
      hyperplane extremizers in F_3^3, F_3^4, and F_4^3 (exact sizes and trivial stabilizer).
   3. Direct exact finite-d product c_q(d, 0) audit for d in {2, 3, 4, 5, 10} across all
@@ -100,8 +101,9 @@ def check_1_involution_bijection_and_exhaustive_dense_gap() -> None:
             if m >= 6:
                 assert pz * (1 - pz) <= eta
 
-    # (c) Exhaustive audit over ALL 2^16 = 65,536 subsets of F_4^2 with |A| >= 11 (> 2/3 of 16):
-    #     verify sharp factor-1 spectral gap p_s(z)(1-p_s(z)) <= eps_s and p(z)(1-p(z)) <= 2*eta!
+    # (c) Exhaustive audit over ALL 6,884 proper dense subsets of F_4^2 (11 <= |A| <= 15, i.e. |A|/16 > 2/3):
+    #     verify sharp factor-1 spectral gap p_s(z)(1-p_s(z)) <= eps_s for BOTH s in {2, 3}
+    #     and universal p(z)(1-p(z)) <= 2*eta!
     F4_ADD = [[0, 1, 2, 3], [1, 0, 3, 2], [2, 3, 0, 1], [3, 2, 1, 0]]
     F4_MUL = [[0, 0, 0, 0], [0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2]]
     pts4 = [(a, b) for a in range(4) for b in range(4)]
@@ -120,19 +122,30 @@ def check_1_involution_bijection_and_exhaustive_dense_gap() -> None:
         checked_dense_f4 += 1
         A = [i for i in range(16) if (mask >> i) & 1]
         bad2 = 0
+        bad3 = 0
+        bad_line = 0
         for x in A:
             row2 = S2[x]
+            row3 = S3[x]
             for y in A:
-                if not ((mask >> row2[y]) & 1):
+                b2 = not ((mask >> row2[y]) & 1)
+                b3 = not ((mask >> row3[y]) & 1)
+                if b2:
                     bad2 += 1
+                if b3:
+                    bad3 += 1
+                if b2 or b3:
+                    bad_line += 1
         for z in range(16):
             h2 = sum(1 for x in A if (mask >> S2[x][z]) & 1)
-            # p_2(z)*(1 - p_2(z)) <= eps_2 <=> h2*(m - h2) <= bad2
+            h3 = sum(1 for x in A if (mask >> S3[x][z]) & 1)
+            # Factor-1 dense spectral gap for BOTH s = 2 and s = 3:
             assert h2 * (m - h2) <= bad2
-    assert checked_dense_f4 == sum(
-        1 for mask in range(1, 1 << 16) if 11 <= mask.bit_count() <= 15
-    )
-    print(f"[PASS] Independent Check 1: F_3^2 bijection + ALL 511 F_3^2 subsets (exact identity) + ALL {checked_dense_f4} dense F_4^2 subsets verified")
+            assert h3 * (m - h3) <= bad3
+            # Average p(z) = (h2 + h3)/(2*m) satisfies p(1-p) <= 2*eta <=> (h2+h3)*(2m - h2 - h3) <= 8*bad_line
+            assert (h2 + h3) * (2 * m - h2 - h3) <= 8 * bad_line
+    assert checked_dense_f4 == 6884
+    print(f"[PASS] Independent Check 1: F_3^2 bijection + ALL 511 F_3^2 subsets (exact identity) + ALL {checked_dense_f4} proper dense F_4^2 subsets verified")
 
 
 # ============================================================================

@@ -167,6 +167,7 @@ def main() -> None:
         cs_an.append(1.0 / (qv * qv * min(d2a, d2b)))
 
     ax.axhline(5.0, color="#15803d", ls=":", lw=1.2, label=r"$C = 5$ ($q \geq 17$, all $d \geq 2$)")
+    ax.axhline(6.0, color="#0d9488", ls=(0, (3, 1, 1, 1)), lw=1.0, label=r"$C = 6$ ($q \geq 11$, all $d \geq 3$)")
     ax.axhline(8.0, color="#2563eb", ls="--", lw=1.1, label=r"$C = 8$ ($q \geq 11$, all $d \geq 2$)")
     ax.axhline(12.0, color="#7c3aed", ls="-.", lw=1.1, label=r"$C = 12$ ($q \geq 7$, all $d \geq 3$)")
     ax.plot(qs_an, cs_an, color="#dc2626", lw=1.6, ls="-", label=r"Analytic $q \geq 25$ ($s \geq 5$)")

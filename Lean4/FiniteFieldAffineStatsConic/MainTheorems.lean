@@ -787,10 +787,10 @@ theorem thm2a_universal_1035_wrong_codim {R : Type} [OrderedCommRing R] (q : R)
     -- Part B: uniform wrong-codimension elimination for ALL real q >= 4 (using r_- <= 5853/20000 => 2 - r_- >= 34147/20000)
     (let u := rsub q (ofIntR 4)
      let q_e := X + c 4
-     -- r >= d+1: (q - 2)/(q - 1) - 2/(q*(34147/20000)) > 0
-     rle rzero (evalR u rzero (c 34147 * q_e * (q_e - c 2) - c 40000 * (q_e - c 1))) ∧
-     -- r <= d-1: (q - 2)/(q - 1) - 1/(q*(q - 1)) - (q/(q - 1))*(5853/34147) > 0
-     rle rzero (evalR u rzero (c 34147 * (q_e * (q_e - c 2) - c 1) - c 5853 * q_e * q_e))) := by
+     -- r >= d+1: cleared margin >= 1 > 0 strictly
+     rle rzero (evalR u rzero (c 34147 * q_e * (q_e - c 2) - c 40000 * (q_e - c 1) - c 1)) ∧
+     -- r <= d-1: cleared margin >= 1 > 0 strictly
+     rle rzero (evalR u rzero (c 34147 * (q_e * (q_e - c 2) - c 1) - c 5853 * q_e * q_e - c 1))) := by
   refine ⟨by decide, ?_, ?_⟩
   · exact bexpr_shift1_nonnegR q 4 hq _ (by decide)
   · exact bexpr_shift1_nonnegR q 4 hq _ (by decide)
@@ -1144,7 +1144,7 @@ theorem thm4a_analytic_one_fifth_subcase2a_all_real_q_ge_25 {R : Type} [OrderedC
     -- Note RHS = ((q^3 - 1) + 5*q*(q - 1)) / (5*q^2*(q^3 - 1))
     let lhs := c 5 * q_e * (q_e * q_e * q_e - c 1) * (q_e - c 1) * N_bad
     let rhs := D * (q_e + c 1) * (s_e + c 1) * ((q_e * q_e * q_e - c 1) + c 5 * q_e * (q_e - c 1))
-    rle rzero (evalR u rzero (lhs - rhs)) := by
+    rle rzero (evalR u rzero (lhs - rhs - c 1)) := by
   exact bexpr_shift1_nonnegR s 5 hs _ (by decide)
 
 /-- (23) Theorem 4(a) analytic Subcase 2b interior check over ANY `OrderedCommRing R`:
@@ -1159,7 +1159,7 @@ theorem thm4a_analytic_one_fifth_interior_all_real_q_ge_25 {R : Type} [OrderedCo
     -- 24*s*(q-2)*(q+1)*(s+1)^2 - (3*q-2)*(s^2 + 144*q + 12*s) >= 0
     let lhs := c 24 * s_e * (q_e - c 2) * (q_e + c 1) * (s_e + c 1) * (s_e + c 1)
     let rhs := (c 3 * q_e - c 2) * (s_e * s_e + c 144 * q_e + c 12 * s_e)
-    rle rzero (evalR u rzero (lhs - rhs)) := by
+    rle rzero (evalR u rzero (lhs - rhs - c 1)) := by
   exact bexpr_shift1_nonnegR s 5 hs _ (by decide)
 
 /-- (24) Theorem 4(a) analytic Subcase 2b drop over ANY `OrderedCommRing R`:
@@ -1177,7 +1177,7 @@ theorem thm4a_analytic_one_fifth_subcase2b_all_real_q_ge_25 {R : Type} [OrderedC
     let Fden := c 576 * (q_e - c 2) * (q_e + c 1) * (q_e + c 1) * (s_e + c 1) * (s_e + c 1) * (s_e + c 1) * (s_e + c 1)
     let lhs := c 5 * q_e * (q_e * q_e * q_e - c 1) * (q_e - c 1) * Fnum
     let rhs := Fden * ((q_e * q_e * q_e - c 1) + c 5 * q_e * (q_e - c 1))
-    rle rzero (evalR u rzero (lhs - rhs)) := by
+    rle rzero (evalR u rzero (lhs - rhs - c 1)) := by
   exact bexpr_shift1_nonnegR s 5 hs _ (by decide)
 
 def intPow (b : Int) : Nat → Int
